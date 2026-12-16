@@ -1,0 +1,27 @@
+html.sunrise {overflow:hidden; scroll-behavior:auto}
+.sunrise.playing body, .sunrise #opening {visibility:visible}
+.sunrise #opening {
+  display:block;position:fixed;inset:0;z-index:100;
+  background:radial-gradient(ellipse at 50% 44%,#144637 0%,#052f26 48%,#021d19 100%);
+  isolation:isolate;touch-action:none;overscroll-behavior:none;
+}
+#opening canvas {display:block;width:100%;height:100%}
+#skip-opening {
+  position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:clamp(18px,3vw,64px);
+  height:48px;display:flex;align-items:center;gap:14px;
+  color:#faf5dd;font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+}
+#skip-opening svg {stroke-width:1.4;color:#ffca78;transition:transform .25s}
+#skip-opening:hover svg {transform:translateX(5px)}
+.replay {min-height:42px}
+.replay svg {width:25px;margin-right:6px;color:#b4650c}
+.replay:hover {text-decoration:underline;text-underline-offset:4px}
+.sunrise :is(.voice-layout>*,.top) {opacity:0}
+@media(max-width:700px) {
+  .end{flex-wrap:wrap;row-gap:10px}
+  .end .replay{order:3;width:100%;text-align:left}
+}
+@media(prefers-reduced-motion: reduce) {
+  #opening,.replay {display:none!important}
+  .sunrise body {visibility:visible}
+}

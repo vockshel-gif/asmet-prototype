@@ -1,0 +1,34 @@
+[EXPERIENCE NAME] | [TOWN] | [BUSINESS]
+Travel agent fact sheet • Updated [date]
+
+Best suited to [audience].
+Guests will [activity, highlight and takeaway].
+
+SCHEDULE
+Available on [days and any seasonal restrictions].
+Meet at [time, location and map link].
+Finish at [time and location].
+[Time] — [first activity]
+[Time] — [next activity]
+Transport and pickup — [arrangements]
+
+GUEST DETAILS
+Group size — [minimum and maximum]
+Languages — [options and advance notice]
+Access — [terrain, steps, seating and facilities]
+Guests should bring — [items]
+Other requirements — [details]
+
+RATES AND TERMS
+[Currency and amount] per [person or group, specifying size]
+Rate type — [net or commissionable and applicable commission]
+Valid for [dates, exclusions and any seasonal rates]
+Included — [services, meals, charges]
+Excluded — [extras, transport and costs]
+Payment — [terms and deadlines]
+Changes and cancellations — [cutoffs, time zone and charges]
+
+HOW TO BOOK
+Send [date, group size, language and any other details needed] to [name and email].
+Allow [response time]. The booking is confirmed when [confirmation step].
+Day-of contact — [name and phone]

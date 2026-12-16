@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASMET Sri Lanka | Association of Small and Medium Enterprises in Tourism</title>
+<meta name="description" content="Meet Sri Lanka’s independent tourism businesses, explore the ASMET member directory and join a network that represents small and medium enterprises in tourism.">
+<meta name="theme-color" content="#103e2e">
+<script>
+  // Set the background before first paint. If the player fails, release the page.
+  if ((!location.hash || location.hash === '#home') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const key = 'asmet-sunrise';
+    // Remember the first visit even if the visitor reloads during the intro.
+    // Honor visits recorded by the earlier session-only version.
+    let seen = false;
+    try { seen = sessionStorage.getItem(key) === '1' } catch {}
+    try {
+      if (localStorage.getItem(key) === '1') seen = true;
+      else localStorage.setItem(key, '1');
+    } catch {
+      // If neither storage option works, leave playback to the Replay button.
+      try { sessionStorage.setItem(key, '1') } catch { seen = true }
+    }
+    if (!seen) {
+      document.documentElement.classList.add('sunrise');
+      window.openingTimeout = setTimeout(() => document.documentElement.classList.remove('sunrise'), 5600);
+    }
+  }
+</script>
+<style>html.sunrise {background:#042c23} .sunrise body{visibility:hidden} #opening{display:none}</style>
+<link rel="preload" as="image" href="assets/asmet-static.png">
+<link rel="icon" href="assets/asmet.svg">
+<link rel="preload" as="image" href="assets/hero-consultation.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sunrise.css">
+<link rel="stylesheet" href="pages.css?v=3">
+<script defer src="main.js?v=2"></script>
+<script defer src="sunrise.js"></script>
+</head>
+<body id="home">
+<div id="opening" role="dialog" aria-modal="true" aria-label="ASMET Sri Lanka sunrise">
+  <canvas aria-hidden="true"></canvas>
+  <button id="skip-opening">Skip intro <svg aria-hidden="true"><use href="#arr"/></svg></button>
+</div>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="sun" viewBox="0 0 42 24"><path d="M2 22h38M11 22a10 10 0 0 1 20 0M21 2v6M5 10l5 4m27-4-5 4M12 4l3 6m15-6-3 6M2 16l5 2m33-2-5 2"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home" aria-label="ASMET Sri Lanka home"><img src="assets/asmet-static.png" width="61" height="64" alt=""><img class="wordmark" src="assets/asmet-wordmark.webp" width="215" height="85" alt=""></a>
+    <nav id="nav" aria-label="Main navigation">
+      <div class="drop"><button class="navitem" aria-expanded="false" aria-controls="about-menu">About us <span class="plus" aria-hidden="true"></span></button>
+        <div id="about-menu" class="options" hidden><div class="menu-links"><p class="menu-label">About ASMET</p><a href="about.html">Our association</a><a href="about.html#sectors">Who we represent</a><a href="committee.html">ASMET committee</a><a href="contact.html">Contact</a></div><a class="menu-photo" href="about.html" tabindex="-1" aria-hidden="true"><img src="assets/menu-about.webp" width="560" height="400" alt="" loading="lazy"><span>Since 2005 <svg aria-hidden="true"><use href="#arr"/></svg></span></a></div>
+      </div>
+      <div class="drop"><button class="navitem" aria-expanded="false" aria-controls="membership-menu">Membership <span class="plus" aria-hidden="true"></span></button>
+        <div id="membership-menu" class="options" hidden><div class="menu-links"><p class="menu-label">Membership</p><a href="membership.html">Member benefits</a><a href="membership.html#apply">How to apply</a></div><a class="menu-photo" href="membership.html#apply" tabindex="-1" aria-hidden="true"><img src="assets/menu-membership.webp" width="560" height="400" alt="" loading="lazy"><span>Join ASMET <svg aria-hidden="true"><use href="#arr"/></svg></span></a></div>
+      </div>
+      <a class="navitem" href="members.html">Member directory</a>
+      <a class="navitem" href="academy.html">Academy</a>
+      <a class="navitem" href="news.html">News</a>
+    </nav>
+    <div class="top-actions"><a href="membership.html#apply" class="pill forest">Join ASMET <svg><use href="#arr"/></svg></a>
+    <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><span></span><span></span></button></div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap voice-layout">
+      <p class="kicker"><svg aria-hidden="true"><use href="#sun"/></svg><span>Association of Small and Medium Enterprises in Tourism</span></p>
+      <h1 id="hero-title"><span class="voice-word">One voice</span><span class="voice-line">for Sri&nbsp;Lanka’s <em>small tourism businesses.</em></span></h1>
+      <p class="intro">We bring Sri Lanka’s small and medium tourism businesses together to shape policy, reach new markets and grow.</p>
+      <div class="actions"><a href="membership.html#apply" class="pill orange">Become a member <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="members.html" class="pill outline">Member directory <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+      <ul class="hero-facts" aria-label="ASMET at a glance">
+        <li><b data-stat="members">133</b><span>member businesses</span></li>
+        <li><b data-stat="districts">15</b><span>districts</span></li>
+        <li><b>2005</b><span>founded</span></li>
+      </ul>
+    </div>
+  </section>
+  <section id="sectors" aria-labelledby="sector-title">
+    <div class="wrap represent">
+      <div class="news-head represent-head">
+        <div><p class="kicker">Our members</p><h2 id="sector-title">Who we <em>represent</em></h2></div>
+        <div class="represent-lede"><p><strong>133 member businesses</strong> across 15 districts, from family guesthouses to established tour operators.</p><a class="textlink" href="members.html">Member directory <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+      </div>
+      <a class="sector-row" href="members.html?sector=0"><span class="sector-num">100</span><span class="sector-text"><h3>Tour operators</h3><span>Tour operators, travel agents, destination management companies and ticketing</span></span><span class="sector-logos" data-rotate><span class="logo-set active"><img src="assets/logos/active-asia-pvt-ltd.webp" alt="" loading="lazy" decoding="async" title="Active Asia (Pvt) Ltd"><img src="assets/logos/sunbird-lanka-tours-and-travels-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Sunbird Lanka Tours &amp; Travels (Pvt) Ltd"><img src="assets/logos/journeyline-travels-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Journeyline Travels (Pvt) Ltd"><img src="assets/logos/unique-paradise-travels-private-limited.png" alt="" loading="lazy" decoding="async" title="Unique Paradise Travels (Private) Limited."></span><span class="logo-set" aria-hidden="true"><img src="assets/logos/navigeto-travels-pvt-ltd.webp" alt="" loading="lazy" decoding="async" title="Navigeto Travels Pvt Ltd"><img src="assets/logos/beyond-escapes-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Beyond Escapes (Pvt) Ltd"><img src="assets/logos/ceylon-gate-travels-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Ceylon Gate Travels (Pvt) Ltd"><img src="assets/logos/leoland-travels-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Leoland Travels (Pvt) Ltd"></span><span class="logo-set" aria-hidden="true"><img src="assets/logos/exciting-travel-holidays-private-limited.webp" alt="" loading="lazy" decoding="async" title="Exciting Travel Holidays ( Private ) Limited"><img src="assets/logos/relax-lanka-tours.jpg" alt="" loading="lazy" decoding="async" title="Relax Lanka Tours"><img src="assets/logos/transco-travels-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Transco Travels Pvt Ltd"><img src="assets/logos/tour-blue-holdings-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Tour Blue Holdings (Pvt) Ltd"></span><span class="logo-set" aria-hidden="true"><img src="assets/logos/classic-lanka-travels.webp" alt="" loading="lazy" decoding="async" title="Classic Lanka Travels"><img src="assets/logos/deluxe-vacations-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Deluxe Vacations (Pvt) Ltd"><img src="assets/logos/spillburg-vacation-pvt-limited.png" alt="" loading="lazy" decoding="async" title="Spillburg Vacation (Pvt) Limited"><img src="assets/logos/passion-travel.webp" alt="" loading="lazy" decoding="async" title="Passion Travel"></span><span class="logo-set" aria-hidden="true"><img src="assets/logos/boutiques-in-lanka-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Boutiques in Lanka (Pvt) Ltd"><img src="assets/logos/let-s-see-asia-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Let&#x27;s See Asia Pvt Ltd"><img src="assets/logos/tripavi-pvt-ltd.webp" alt="" loading="lazy" decoding="async" title="Tripavi (Pvt) Ltd"><img src="assets/logos/ya-tours-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="YA Tours (Pvt) Ltd"></span><span class="logo-set" aria-hidden="true"><img src="assets/logos/off-2-lanka-tours.webp" alt="" loading="lazy" decoding="async" title="Off 2 Lanka Tours"><img src="assets/logos/tropical-ceylon-pvt-limited.png" alt="" loading="lazy" decoding="async" title="Tropical Ceylon (Pvt) Limited"><img src="assets/logos/ceylon-experiences-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Ceylon Experiences (Pvt) Ltd"><img src="assets/logos/vacation-planners-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Vacation Planners (Pvt) Ltd"></span></span><svg aria-hidden="true"><use href="#arr"/></svg><span class="visually-hidden">See all 100 tour operators</span></a>
+      <a class="sector-row" href="members.html?sector=1"><span class="sector-num">23</span><span class="sector-text"><h3>Accommodation</h3><span>Hotels, resorts, guesthouses and homestays</span></span><span class="sector-logos" data-rotate><span class="logo-set active"><img src="assets/logos/calypso-sunset-beach-hotel-jagenis-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Calypso Sunset Beach Hotel (Jagenis Pvt Ltd)"><img src="assets/logos/t-a-fernando-hotels-nuwara-eliya-pvt-ltd.jpg" alt="" loading="lazy" decoding="async" title="T.A Fernando Hotels (Nuwara Eliya) (Pvt) Ltd"><img src="assets/logos/lanka-super-corals-hotel.webp" alt="" loading="lazy" decoding="async" title="Lanka Super Corals Hotel"></span><span class="logo-set" aria-hidden="true"><img src="assets/logos/saraii-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Saraii (Pvt) Ltd"><img src="assets/logos/rose-wood-manor-pvt-ltd.png" alt="" loading="lazy" decoding="async" title="Rose Wood Manor (Pvt) Ltd"><img src="assets/logos/the-albatross-victoria-golf-and-country-resort.jpg" alt="" loading="lazy" decoding="async" title="The Albatross (Victoria Golf &amp; Country Resort)"></span></span><svg aria-hidden="true"><use href="#arr"/></svg><span class="visually-hidden">See all 23 accommodation</span></a>
+      <a class="sector-row" href="members.html?sector=2"><span class="sector-num">5</span><span class="sector-text"><h3>Restaurants</h3><span>Restaurants, cafés and catering</span></span><span class="sector-logos"><span class="logo-set active"><img src="assets/logos/grand-seven-restaurant-deutsch-lanka.png" alt="" loading="lazy" decoding="async" title="Grand Seven Restaurant Deutsch Lanka"><img src="assets/logos/siam-house-benjarong-pvt-ltd.webp" alt="" loading="lazy" decoding="async" title="Siam House Benjarong (Pvt) Ltd"></span></span><svg aria-hidden="true"><use href="#arr"/></svg><span class="visually-hidden">See all 5 restaurants</span></a>
+      <a class="sector-row" href="members.html?sector=3"><span class="sector-num">5</span><span class="sector-text"><h3>Service providers</h3><span>Consultancy, training, diving and other tourism services</span></span><span class="sector-logos"><span class="logo-set active"><img src="assets/logos/icon-consultants.png" alt="" loading="lazy" decoding="async" title="Icon Consultants"><img src="assets/logos/regent-spice-garden.png" alt="" loading="lazy" decoding="async" title="Regent Spice Garden"><img src="assets/logos/weligama-bay-diving-center.png" alt="" loading="lazy" decoding="async" title="Weligama Bay Diving Center"></span></span><svg aria-hidden="true"><use href="#arr"/></svg><span class="visually-hidden">See all 5 service providers</span></a>
+    </div>
+  </section>
+  <section class="wrap split space" id="about">
+    <div class="photo"><img src="assets/network.jpg" alt="Members of ASMET Sri Lanka" width="1536" height="1153" loading="lazy"></div>
+    <div class="story">
+      <p class="kicker">About ASMET</p>
+      <h2>Small businesses at the <em>heart of tourism.</em></h2>
+      <p>Behind a family guesthouse, a coastal restaurant or a guided walk is someone who knows their corner of Sri Lanka by heart.</p>
+      <p>The Association of Small and Medium Enterprises in Tourism (ASMET) brings these business owners together. Since 2005, we’ve represented their interests in national discussions and helped them connect with buyers and each other.</p>
+      <a class="textlink" href="about.html">Our association <svg><use href="#arr"/></svg></a>
+    </div>
+  </section>
+  <section id="membership">
+    <div class="wrap split space">
+      <div class="story"><p class="kicker">Membership</p><h2>What membership<br> <em>means for you.</em></h2><a href="membership.html#apply" class="pill orange">How to join <svg><use href="#arr"/></svg></a></div>
+      <div class="benefits">
+        <details open><summary>A voice in tourism policy</summary><p>Raise licensing, operating and market concerns with ASMET. We bring shared issues to discussions with tourism authorities.</p><a class="textlink" href="mailto:info@asmetsrilanka.com?subject=Tourism%20business%20concern">Share a concern <svg><use href="#out"/></svg></a></details>
+        <details><summary>Connections with buyers</summary><p>Introduce your business to other members and find opportunities to meet international travel buyers through trade fairs and industry partnerships.</p><a href="members.html" class="textlink">Browse members <svg><use href="#arr"/></svg></a></details>
+        <details><summary>Practical business support</summary><p>Practise answering booking enquiries, welcoming guests and working with travel agents in short courses from ASMET Academy.</p><a class="textlink" href="academy.html">Explore ASMET Academy <svg><use href="#arr"/></svg></a></details>
+      </div>
+    </div>
+  </section>
+  <section id="news" class="wrap space">
+    <div class="news-head"><div><p class="kicker">From the association</p><h2>News &amp; <em>insights</em></h2></div><a class="textlink" href="news.html">All news <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+    <a class="article" href="news.html#story-1"><span>Advocacy</span><h3>ASMET seeks Asian Development Bank support for tourism SMEs</h3><time datetime="2025-11-26">26 Nov 2025</time><svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <a class="article" href="news.html#story-0"><span>Policy</span><h3>Proposed changes to Sri Lanka’s tourism laws</h3><time datetime="2025-11-26">26 Nov 2025</time><svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <a class="article" target="_blank" rel="noopener" href="https://www.asmetsrilanka.com/wp-content/uploads/2025/11/Annual-Report-1.pdf"><span>Publication</span><h3>ASMET annual report 2024–2025</h3><span>PDF</span><svg><use href="#out"/></svg></a>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <a href="#home"><img src="assets/asmet-static.png" width="340" height="79" loading="lazy" alt="ASMET Sri Lanka"></a>
+      <div><h3>Get in touch</h3><a href="mailto:info@asmetsrilanka.com">info@asmetsrilanka.com</a><a href="tel:+94777661111">+94 777 66 11 11</a></div>
+      <div><h3>ASMET Secretariat</h3><address>20, Regent Building, Parsons Road<br>Colombo 02, Sri Lanka</address></div>
+    </div>
+    <nav class="site-links" aria-label="Footer"><a href="about.html">Our association</a><a href="committee.html">Committee</a><a href="membership.html">Membership</a><a href="members.html">Member directory</a><a href="academy.html">Academy</a><a href="news.html">News &amp; insights</a><a href="contact.html">Contact</a></nav>
+    <div class="end"><span>© 2026 ASMET Sri Lanka</span><button class="replay" type="button" hidden><svg aria-hidden="true"><use href="#sun"/></svg> Replay intro</button><a href="#home">Back to top <svg><use href="#arr"/></svg></a></div>
+  </div>
+</footer>
+</body></html>

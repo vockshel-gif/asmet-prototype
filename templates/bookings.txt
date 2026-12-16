@@ -1,0 +1,21 @@
+Subject — Your stay at [property], [arrival date] to [departure date]
+
+Hello [guest name],
+
+Thanks for getting in touch. We have [room type] available for [number of guests] for [number of nights] nights, arriving [date] and leaving [date].
+
+The total is [currency and full amount, including all required charges].
+This includes [meals, facilities and other inclusions].
+Optional extras are [item and price, or delete this line].
+
+[Explain whether the room is on hold and until what date and local time.]
+To confirm, please [booking step, deposit terms if applicable and deadline]. We will send [confirmation details] by [when and how].
+
+If your plans change, [cancellation deadline, time zone and applicable charges].
+
+[Personal answer to any other question the guest asked.]
+
+Warm regards,
+[name and role]
+[property, town]
+[phone and email]
