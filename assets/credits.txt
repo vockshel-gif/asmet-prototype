@@ -49,3 +49,13 @@ Academy illustrations (academy-*.webp) generated with OpenAI for this website co
 Member graphics and locations from ASMET’s supplied member-map-data, December 2026. Member brands belong to their respective owners. The supplied set includes initials for some businesses.
 Map library: Leaflet 1.9.4, https://leafletjs.com/ (see vendor/leaflet/LICENSE.txt).
 Sri Lanka district boundaries and coastline: © OpenStreetMap contributors via Wambacher and geoBoundaries gbOpen LKA ADM2 (2017, LKA-ADM2-46371173). Data licence ODbL 1.0, https://www.openstreetmap.org/copyright and https://opendatacommons.org/licenses/odbl/1-0/. The simplified geographic database in assets/lanka.js is available under the same licence. Source: https://www.geoboundaries.org/api/current/gbOpen/LKA/ADM2/
+
+Local welcome photo (local-welcome*.webp) is an AI-generated image supplied by ASMET (Gemini), December 2026. The Dumbara-style pattern band is an original drawing made for this website.
+
+Craft photographs, Wikimedia Commons (resized; credited on each image on the homepage)
+assets/craft-masks.webp   Jorge Láscar, CC BY 2.0   https://commons.wikimedia.org/wiki/File:Naga_Raksha_-_Raksha_masks_(5478680887).jpg
+assets/craft-woodcarving.webp   Peter van der Sluijs, CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Man_painting_elephant_of_wood_Sri_Lanka.JPG
+assets/craft-batik.webp   Peter van der Sluijs, CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Woman_with_brush_painting_batik_Sri_Lanka.JPG
+assets/craft-weaving.webp   Jayaratnekandy, CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Hemp_Work_at_the_Kandyan_Art_Association.jpg
+assets/craft-pottery.webp   SL Trades and Crafts Documentation Project (Noolaham), CC BY-SA 4.0   https://commons.wikimedia.org/wiki/File:மட்பாண்டம்_காயவைத்தல்_5.jpg
+assets/craft-brass.webp   Levi Clancy, CC0   https://commons.wikimedia.org/wiki/File:View_of_a_Hindu_brass_lamp_topped_by_a_rooster_at_the_Grand_Oriental_Hotel_in_Colombo_03.jpg

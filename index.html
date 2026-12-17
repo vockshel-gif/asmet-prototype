@@ -11,17 +11,14 @@
   if ((!location.hash || location.hash === '#home') &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const key = 'asmet-sunrise';
-    // Remember the first visit even if the visitor reloads during the intro.
-    // Honor visits recorded by the earlier session-only version.
+    // Play once per browser tab: closing the site and opening it again plays
+    // the intro again, but moving between pages in the same tab does not.
     let seen = false;
-    try { seen = sessionStorage.getItem(key) === '1' } catch {}
+    try { localStorage.removeItem(key) } catch {}
     try {
-      if (localStorage.getItem(key) === '1') seen = true;
-      else localStorage.setItem(key, '1');
-    } catch {
-      // If neither storage option works, leave playback to the Replay button.
-      try { sessionStorage.setItem(key, '1') } catch { seen = true }
-    }
+      seen = sessionStorage.getItem(key) === '1';
+      if (!seen) sessionStorage.setItem(key, '1');
+    } catch {}
     if (!seen) {
       document.documentElement.classList.add('sunrise');
       window.openingTimeout = setTimeout(() => document.documentElement.classList.remove('sunrise'), 5600);
@@ -66,6 +63,7 @@
       <a class="navitem" href="members.html">Member directory</a>
       <a class="navitem" href="academy.html">Academy</a>
       <a class="navitem" href="news.html">News</a>
+      <a class="navitem" href="events.html">Events</a>
     </nav>
     <div class="top-actions"><a href="membership.html#apply" class="pill forest">Join ASMET <svg><use href="#arr"/></svg></a>
     <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><span></span><span></span></button></div>
@@ -75,7 +73,7 @@
 <section class="hero" aria-labelledby="hero-title">
     <div class="wrap voice-layout">
       <p class="kicker"><svg aria-hidden="true"><use href="#sun"/></svg><span>Association of Small and Medium Enterprises in Tourism</span></p>
-      <h1 id="hero-title"><span class="voice-word">One voice</span><span class="voice-line">for Sri&nbsp;Lanka’s <em>small tourism businesses.</em></span></h1>
+      <h1 id="hero-title"><span class="voice-word">United voice</span><span class="voice-line">for Sri&nbsp;Lanka’s <em>small tourism businesses.</em></span></h1>
       <p class="intro">We bring Sri Lanka’s small and medium tourism businesses together to shape policy, reach new markets and grow.</p>
       <div class="actions"><a href="membership.html#apply" class="pill orange">Become a member <svg aria-hidden="true"><use href="#arr"/></svg></a><a href="members.html" class="pill outline">Member directory <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
       <ul class="hero-facts" aria-label="ASMET at a glance">
@@ -83,6 +81,14 @@
         <li><b data-stat="districts">15</b><span>districts</span></li>
         <li><b>2005</b><span>founded</span></li>
       </ul>
+    </div>
+  </section>
+  <section class="welcome-band wrap" aria-labelledby="welcome-title">
+    <figure class="welcome-photo"><img src="assets/local-welcome.webp" srcset="assets/local-welcome-1000.webp 1000w, assets/local-welcome.webp 2000w" sizes="(max-width: 1100px) 92vw, 1460px" width="2000" height="1000" alt="A Sri Lankan tour operator plans a route with two travellers over a map of the island" loading="lazy" decoding="async"></figure>
+    <div class="welcome-text">
+      <p class="kicker">Local knowledge</p>
+      <h2 id="welcome-title">Planned by people <em>who live here.</em></h2>
+      <p>ASMET members plan routes, recommend family-run stays and know which roads are worth the detour. Travellers get a personal welcome, and the money they spend stays in local communities.</p>
     </div>
   </section>
   <section id="sectors" aria-labelledby="sector-title">
@@ -105,6 +111,22 @@
       <p>Behind a family guesthouse, a coastal restaurant or a guided walk is someone who knows their corner of Sri Lanka by heart.</p>
       <p>The Association of Small and Medium Enterprises in Tourism (ASMET) brings these business owners together. Since 2005, we’ve represented their interests in national discussions and helped them connect with buyers and each other.</p>
       <a class="textlink" href="about.html">Our association <svg><use href="#arr"/></svg></a>
+    </div>
+  </section>
+  <section id="crafts" class="crafts" aria-labelledby="crafts-title">
+    <div class="wrap space">
+      <div class="news-head crafts-head">
+        <div><p class="kicker">Made in Sri Lanka</p><h2 id="crafts-title">Crafts that <em>travellers remember.</em></h2></div>
+        <p class="crafts-lede">Workshop visits and village crafts are part of many itineraries our members plan. Every purchase supports the artisans who keep these traditions alive.</p>
+      </div>
+      <ul class="craft-grid">
+        <li><figure><img src="assets/craft-masks.webp" width="1000" height="922" alt="Naga Raksha masks" loading="lazy" decoding="async" style="object-position:center"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Naga_Raksha_-_Raksha_masks_(5478680887).jpg" target="_blank" rel="noopener">Jorge Láscar</a>, CC BY 2.0</figcaption></figure><h3>Carved masks</h3><p>Painted wooden Raksha masks with cobra crowns, carved for traditional dance and drama.</p></li>
+        <li><figure><img src="assets/craft-woodcarving.webp" width="1000" height="667" alt="A craftsman paints a carved wooden elephant" loading="lazy" decoding="async" style="object-position:center"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Man_painting_elephant_of_wood_Sri_Lanka.JPG" target="_blank" rel="noopener">Peter van der Sluijs</a>, CC BY-SA 3.0</figcaption></figure><h3>Wood carving</h3><p>Elephants, figures and boxes carved from local timber and finished by hand.</p></li>
+        <li><figure><img src="assets/craft-batik.webp" width="1000" height="667" alt="An artist paints wax onto batik cloth" loading="lazy" decoding="async" style="object-position:center 70%"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Woman_with_brush_painting_batik_Sri_Lanka.JPG" target="_blank" rel="noopener">Peter van der Sluijs</a>, CC BY-SA 3.0</figcaption></figure><h3>Batik</h3><p>Wax-resist dyed cloth, drawn and painted by hand in studios across the island.</p></li>
+        <li><figure><img src="assets/craft-weaving.webp" width="1000" height="838" alt="A weaver works hemp fibre on a loom at the Kandyan Art Association" loading="lazy" decoding="async" style="object-position:70% center"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Hemp_Work_at_the_Kandyan_Art_Association.jpg" target="_blank" rel="noopener">Jayaratnekandy</a>, CC BY-SA 3.0</figcaption></figure><h3>Hand weaving</h3><p>Mats and wall hangings woven from natural fibre in the Kandyan tradition.</p></li>
+        <li><figure><img src="assets/craft-pottery.webp" width="1000" height="667" alt="Freshly made clay pots drying in a pottery workshop" loading="lazy" decoding="async" style="object-position:center"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:%E0%AE%AE%E0%AE%9F%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AE%BE%E0%AE%AF%E0%AE%B5%E0%AF%88%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D_5.jpg" target="_blank" rel="noopener">SL Trades and Crafts Documentation Project</a>, CC BY-SA 4.0</figcaption></figure><h3>Clay pottery</h3><p>Hand-thrown clay pots, bowls and lamps, dried in the shade before firing.</p></li>
+        <li><figure><img src="assets/craft-brass.webp" width="667" height="1000" alt="A tall brass oil lamp topped with a rooster in Colombo" loading="lazy" decoding="async" style="object-position:center 30%"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:View_of_a_Hindu_brass_lamp_topped_by_a_rooster_at_the_Grand_Oriental_Hotel_in_Colombo_03.jpg" target="_blank" rel="noopener">Levi Clancy</a>, CC0</figcaption></figure><h3>Brassware</h3><p>Oil lamps, trays and ornaments cast, engraved and polished by brass workers.</p></li>
+      </ul>
     </div>
   </section>
   <section id="membership">
@@ -131,7 +153,7 @@
       <div><h3>Get in touch</h3><a href="mailto:info@asmetsrilanka.com">info@asmetsrilanka.com</a><a href="tel:+94777661111">+94 777 66 11 11</a></div>
       <div><h3>ASMET Secretariat</h3><address>20, Regent Building, Parsons Road<br>Colombo 02, Sri Lanka</address></div>
     </div>
-    <nav class="site-links" aria-label="Footer"><a href="about.html">Our association</a><a href="committee.html">Committee</a><a href="membership.html">Membership</a><a href="members.html">Member directory</a><a href="academy.html">Academy</a><a href="news.html">News &amp; insights</a><a href="contact.html">Contact</a></nav>
+    <nav class="site-links" aria-label="Footer"><a href="about.html">Our association</a><a href="committee.html">Committee</a><a href="membership.html">Membership</a><a href="members.html">Member directory</a><a href="academy.html">Academy</a><a href="news.html">News &amp; insights</a><a href="events.html">Events</a><a href="contact.html">Contact</a></nav>
     <div class="end"><span>© 2026 ASMET Sri Lanka</span><button class="replay" type="button" hidden><svg aria-hidden="true"><use href="#sun"/></svg> Replay intro</button><a href="#home">Back to top <svg><use href="#arr"/></svg></a></div>
   </div>
 </footer>

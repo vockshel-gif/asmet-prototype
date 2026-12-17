@@ -267,9 +267,7 @@
     document.addEventListener('keydown',keys);
     if(requested)skip.focus({preventScroll:true});
     if(requested){
-      try{localStorage.setItem('asmet-sunrise','1')}catch{
-        try{sessionStorage.setItem('asmet-sunrise','1')}catch{}
-      }
+      try{sessionStorage.setItem('asmet-sunrise','1')}catch{}
     }
     frame=requestAnimationFrame(tick);
   }
